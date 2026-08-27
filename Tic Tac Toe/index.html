@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070913">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>NeoArcade Arena | 4 Modern Web Games</title>
+  <meta name="description" content="Play 4 futuristic arcade and strategy games: Tic-Tac-Toe Neo, Bubble Shooter Neo, Cyber Snake 2088, and Neon Brick Breaker.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hub.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="glow-orb orb-1" aria-hidden="true"></div>
+  <div class="glow-orb orb-2" aria-hidden="true"></div>
+  <div class="glow-orb orb-3" aria-hidden="true"></div>
+
+  <div class="arena-container">
+    <!-- Arena Header -->
+    <header class="arena-header">
+      <div class="brand-group">
+        <div class="brand-badge">ARCADE HUB</div>
+        <h1 class="brand-title">NEO<span>ARCADE</span></h1>
+      </div>
+
+      <div class="header-right">
+        <div class="live-status">
+          <span class="status-indicator"></span>
+          <span class="status-text">4 Games Active</span>
+        </div>
+
+        <button id="sound-btn" class="icon-btn" title="Toggle Arena Sound" aria-label="Sound Toggle">
+          <svg id="sound-icon-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="sound-icon-off" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-content">
+        <span class="hero-tag">FEATURED SELECTION</span>
+        <h2 class="hero-heading">Pick Your Arena Challenge</h2>
+        <p class="hero-desc">Play 4 handcrafted cyberpunk arcade and strategy games built with pure HTML5, CSS animations, touch gestures, and Web Audio synthesizers.</p>
+      </div>
+
+      <!-- Quick Global Stats -->
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num" id="stat-ttt-rounds">0</span>
+          <span class="stat-lbl">Tic-Tac-Toe Rounds</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="stat-bubble-score">0</span>
+          <span class="stat-lbl">Bubble High Score</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="stat-snake-score">0</span>
+          <span class="stat-lbl">Snake High Score</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num" id="stat-breaker-score">0</span>
+          <span class="stat-lbl">Breaker High Score</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <nav class="filter-nav" aria-label="Game categories">
+      <button class="filter-btn active" data-filter="all">All Games <span class="badge-count">4</span></button>
+      <button class="filter-btn" data-filter="strategy">Strategy <span class="badge-count">1</span></button>
+      <button class="filter-btn" data-filter="arcade">Arcade & Action <span class="badge-count">3</span></button>
+    </nav>
+
+    <!-- Games Showcase Grid -->
+    <main class="games-grid">
+      <!-- Game 1: Tic-Tac-Toe Neo -->
+      <article class="game-card tilt-card" data-category="strategy" data-game="tictactoe">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-header-art art-tictactoe">
+          <div class="art-grid-preview">
+            <span class="preview-tile preview-x">✕</span>
+            <span class="preview-tile preview-o">◯</span>
+            <span class="preview-tile preview-x">✕</span>
+            <span class="preview-tile preview-o">◯</span>
+            <span class="preview-tile preview-x pulse">✕</span>
+            <span class="preview-tile"></span>
+          </div>
+          <span class="featured-badge">STRATEGY</span>
+        </div>
+
+        <div class="card-body">
+          <div class="title-row">
+            <h3 class="card-title">Tic-Tac-Toe Neo</h3>
+            <span class="badge-pill">PvP & AI</span>
+          </div>
+          <p class="card-desc">The ultimate cyberpunk Tic-Tac-Toe. Face off against unbeatable Minimax AI, challenge a friend locally, and unlock custom symbol themes.</p>
+
+          <div class="tags-row">
+            <span class="game-tag">🧠 Minimax AI</span>
+            <span class="game-tag">👥 2 Players</span>
+            <span class="game-tag">✨ Confetti FX</span>
+          </div>
+
+          <a href="games/tictactoe/index.html" class="play-btn primary-btn">
+            <span>Play Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Game 2: Bubble Shooter Neo -->
+      <article class="game-card tilt-card" data-category="arcade" data-game="bubble">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-header-art art-bubble">
+          <div class="art-bubble-preview">
+            <span class="bubble-orb orb-cyan"></span>
+            <span class="bubble-orb orb-pink"></span>
+            <span class="bubble-orb orb-gold"></span>
+            <span class="bubble-orb orb-green"></span>
+            <span class="bubble-orb orb-purple"></span>
+            <div class="laser-pointer-line"></div>
+          </div>
+          <span class="featured-badge new-badge">MATCH-3</span>
+        </div>
+
+        <div class="card-body">
+          <div class="title-row">
+            <h3 class="card-title">Bubble Shooter Neo</h3>
+            <span class="badge-pill">Arcade</span>
+          </div>
+          <p class="card-desc">Drag to aim the laser cannon, bounce bank shots off side walls, match 3+ color bubbles, and trigger massive cascade combos!</p>
+
+          <div class="tags-row">
+            <span class="game-tag">🎯 Laser Aim</span>
+            <span class="game-tag">💥 Cascade Combos</span>
+            <span class="game-tag">⚡ Particle Pops</span>
+          </div>
+
+          <a href="games/bubble-shooter/index.html" class="play-btn primary-btn">
+            <span>Play Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Game 3: Cyber Snake 2088 -->
+      <article class="game-card tilt-card" data-category="arcade" data-game="snake">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-header-art art-snake">
+          <div class="art-snake-preview">
+            <span class="snake-seg seg-head"></span>
+            <span class="snake-seg"></span>
+            <span class="snake-seg"></span>
+            <span class="snake-food-gem">💎</span>
+          </div>
+          <span class="featured-badge lime-badge">NEW • ACTION</span>
+        </div>
+
+        <div class="card-body">
+          <div class="title-row">
+            <h3 class="card-title">Cyber Snake 2088</h3>
+            <span class="badge-pill">Retro Neon</span>
+          </div>
+          <p class="card-desc">High-speed cyber snake with quantum gems, speed surges, ghost warp portals, virtual D-pad, and touch swipe controls.</p>
+
+          <div class="tags-row">
+            <span class="game-tag">🌀 Ghost Warp</span>
+            <span class="game-tag">⚡ Speed Surge</span>
+            <span class="game-tag">🎮 D-Pad & Swipes</span>
+          </div>
+
+          <a href="games/snake/index.html" class="play-btn primary-btn">
+            <span>Play Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Game 4: Neon Brick Breaker -->
+      <article class="game-card tilt-card" data-category="arcade" data-game="brick-breaker">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-header-art art-breaker">
+          <div class="art-breaker-preview">
+            <div class="breaker-blocks-row">
+              <span class="mini-block b-gold"></span>
+              <span class="mini-block b-pink"></span>
+              <span class="mini-block b-cyan"></span>
+              <span class="mini-block b-lime"></span>
+            </div>
+            <div class="breaker-ball"></div>
+            <div class="breaker-paddle"></div>
+          </div>
+          <span class="featured-badge gold-badge">NEW • CLASSIC</span>
+        </div>
+
+        <div class="card-body">
+          <div class="title-row">
+            <h3 class="card-title">Neon Brick Breaker</h3>
+            <span class="badge-pill">Multi-Ball</span>
+          </div>
+          <p class="card-desc">Shatter glowing crystal blocks with multi-balls, laser cannons, wide shield paddles, explosive bomb bricks, and multi-level challenges.</p>
+
+          <div class="tags-row">
+            <span class="game-tag">💥 Multi-Ball</span>
+            <span class="game-tag">🔫 Laser Blaster</span>
+            <span class="game-tag">💣 Bomb Bricks</span>
+          </div>
+
+          <a href="games/brick-breaker/index.html" class="play-btn primary-btn">
+            <span>Play Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="arena-footer">
+      <p>NeoArcade Game Platform • 4 Interactive Games • Mobile & Desktop Optimized • Built with HTML5, CSS3 & JS</p>
+    </footer>
+  </div>
+
+  <script src="hub.js"></script>
+</body>
+</html>

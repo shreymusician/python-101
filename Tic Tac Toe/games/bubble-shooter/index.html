@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080914">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Bubble Shooter Neo | NeoArcade</title>
+  <meta name="description" content="An exciting neon-infused Bubble Shooter arcade game with touch-drag aim physics, wall reflections, color match-3 combos, and sound effects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="glow-orb orb-1" aria-hidden="true"></div>
+  <div class="glow-orb orb-2" aria-hidden="true"></div>
+  <div class="glow-orb orb-3" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="game-header">
+      <div class="header-left">
+        <a href="../../index.html" class="back-arena-btn" title="Return to Arcade Arena">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Arena</span>
+        </a>
+        <div class="logo-group">
+          <span class="logo-badge">NEO</span>
+          <h1 class="game-title">BUBBLE SHOOTER</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="sound-btn" class="icon-btn" title="Toggle Sound" aria-label="Sound Toggle">
+          <svg id="sound-icon-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="sound-icon-off" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- HUD Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">SCORE</span>
+        <span class="stat-val score-val" id="score-display">0</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">HIGH</span>
+        <span class="stat-val" id="highscore-display">0</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">LEVEL</span>
+        <span class="stat-val level-val" id="level-display">1</span>
+      </div>
+
+      <div class="stat-card foul-card" title="Misses until top wall drops">
+        <span class="stat-label">DROPS IN</span>
+        <div class="foul-dots" id="foul-dots">
+          <span class="foul-dot active"></span>
+          <span class="foul-dot active"></span>
+          <span class="foul-dot active"></span>
+          <span class="foul-dot active"></span>
+          <span class="foul-dot active"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Canvas Viewport -->
+    <main class="canvas-wrapper">
+      <canvas id="game-canvas" width="480" height="600"></canvas>
+      
+      <!-- Ammo & Next Bubble Bar overlay at bottom -->
+      <div class="ammo-control-bar">
+        <div class="next-bubble-box" id="swap-btn" title="Tap to swap current bubble with next!">
+          <span class="next-label">NEXT ⇄</span>
+          <div class="bubble-preview" id="next-bubble-preview"></div>
+        </div>
+
+        <div class="streak-indicator" id="combo-badge">
+          <span class="combo-text">COMBO READY</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Controls -->
+    <footer class="game-controls">
+      <button id="restart-btn" class="control-btn primary" title="Start new game">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+        </svg>
+        <span>New Game</span>
+      </button>
+
+      <button id="how-to-play-btn" class="control-btn" title="How to play">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>Rules</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Game Over / Level Complete Modal -->
+  <div class="modal-overlay hidden" id="game-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-icon" id="modal-icon">💥</div>
+      <h2 class="modal-title" id="modal-title">Game Over!</h2>
+      <p class="modal-subtitle" id="modal-subtitle">The bubbles reached the danger line.</p>
+
+      <div class="modal-stats">
+        <div class="modal-stat-box">
+          <span class="modal-stat-label">Final Score</span>
+          <span class="modal-stat-val" id="modal-final-score">0</span>
+        </div>
+        <div class="modal-stat-box">
+          <span class="modal-stat-label">Highest Level</span>
+          <span class="modal-stat-val" id="modal-final-level">1</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modal-retry-btn" class="btn-action primary">Play Again</button>
+        <a href="../../index.html" class="btn-action secondary">Back to Arena</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div class="modal-overlay hidden" id="help-modal" role="dialog" aria-modal="true">
+    <div class="modal-card help-card">
+      <div class="help-header">
+        <h2>How to Play Bubble Shooter</h2>
+        <button id="help-close-x" class="close-x-btn" aria-label="Close help">&times;</button>
+      </div>
+
+      <div class="help-content">
+        <div class="help-step">
+          <span class="help-num">1</span>
+          <div>
+            <strong>Aim & Shoot:</strong> Drag your finger / mouse on the screen to aim the laser cannon. Release finger (or click) to fire!
+          </div>
+        </div>
+
+        <div class="help-step">
+          <span class="help-num">2</span>
+          <div>
+            <strong>Match 3+:</strong> Connect 3 or more bubbles of the same color to pop them and score points!
+          </div>
+        </div>
+
+        <div class="help-step">
+          <span class="help-num">3</span>
+          <div>
+            <strong>Bank Shots:</strong> Bounce bubbles off the left and right walls to reach tricky corners.
+          </div>
+        </div>
+
+        <div class="help-step">
+          <span class="help-num">4</span>
+          <div>
+            <strong>Drop Clusters:</strong> Popping a group will make any unsupported floating bubbles tumble down for massive bonus combo points!
+          </div>
+        </div>
+
+        <div class="help-step">
+          <span class="help-num">5</span>
+          <div>
+            <strong>Watch the Drops:</strong> Every few non-popping shots, the ceiling will descend. Don't let bubbles cross the bottom danger line!
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="help-got-it-btn" class="btn-action primary">Got it, Let's Play!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
